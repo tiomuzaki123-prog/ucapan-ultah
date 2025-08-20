@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffd6e7">
+  <title>Happy Birthday Citra — Soft Pink</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Password Gate (centered, heart lock) -->
+  <div id="gate" class="gate" aria-labelledby="gate-title">
+    <div class="gate-bg">
+      <div class="heart h1"></div><div class="heart h2"></div><div class="heart h3"></div>
+      <div class="heart h4"></div><div class="heart h5"></div>
+    </div>
+    <div class="gate-card">
+      <div class="lock" id="lock">
+        <svg class="lock-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffb3cf"/>
+              <stop offset="100%" stop-color="#ffd6e7"/>
+            </linearGradient>
+          </defs>
+          <path class="body" d="M60 98 C40 82,16 68,16 44 C16 31,26 22,38 22 c10 0,16 6,22 12 c6-6,12-12,22-12 c12 0,22 9,22 22 c0 24-24 38-44 54z"/>
+          <path class="shackle" d="M60 30 c0-12 10-22 22-22 s22 10 22 22" fill="none"/>
+          <circle class="key" cx="60" cy="60" r="6"/>
+          <rect class="key-slot" x="58.5" y="65" width="3" height="10" rx="2"/>
+        </svg>
+      </div>
+      <h1 id="gate-title">Kejar Kejutan Citra 🎀</h1>
+      <p class="muted">Masukkan password untuk membuka kartu ulang tahun</p>
+      <form id="gate-form" class="gate-form" autocomplete="off">
+        <input id="gate-pw" type="password" inputmode="text" placeholder="Password" aria-label="Password">
+        <button class="btn" type="submit">Buka</button>
+        <button type="button" class="btn eye" id="toggle-eye" aria-label="Lihat/Sembunyikan">👁️</button>
+      </form>
+      <p id="gate-msg" class="gate-msg" aria-live="polite"></p>
+      <div class="gate-footer">Tema soft pink • dibuat spesial oleh <b>Tio</b> 💗</div>
+    </div>
+  </div>
+
+  <!-- Main Card -->
+  <main class="wrap" id="main" hidden>
+    <section class="card" aria-label="Kartu Ucapan Ulang Tahun">
+      <div class="badge">Happy Birthday</div>
+
+      <!-- Subtle pink balloons -->
+      <div class="balloons" aria-hidden="true" id="balloons"></div>
+
+      <!-- Bear decoration -->
+      <img src="assets/bear.png" alt="Boneka beruang" class="bear" loading="eager">
+
+      <h1 class="title">Selamat Ulang Tahun, Citra! 🎂✨</h1>
+      <p class="subtitle">Semoga harimu super manis seperti soft pink ini 💖</p>
+
+      <!-- Fixed photo with HEART frame (not changeable) -->
+      <div class="photo-heart-wrap">
+        <svg class="photo-heart" viewBox="0 0 100 90" preserveAspectRatio="xMidYMid slice" aria-label="Foto Citra dengan bingkai hati">
+          <defs>
+            <clipPath id="heartClip">
+              <path d="M50 86 C30 70,6 56,6 34 C6 20,16 10,28 10 c10 0,16 6,22 12 c6-6,12-12,22-12 c12 0,22 10,22 24 c0 22-24 36-44 52z"/>
+            </clipPath>
+          </defs>
+          <image href="assets/citra.jpg" x="0" y="0" width="100" height="90" clip-path="url(#heartClip)"/>
+          <!-- border stroke -->
+          <path d="M50 86 C30 70,6 56,6 34 C6 20,16 10,28 10 c10 0,16 6,22 12 c6-6,12-12,22-12 c12 0,22 10,22 24 c0 22-24 36-44 52z"
+                fill="none" stroke="url(#grad2)" stroke-width="2.8"/>
+          <defs>
+            <linearGradient id="grad2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffb3cf"/><stop offset="100%" stop-color="#ffcfe1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="bow" aria-hidden="true"></div>
+      </div>
+
+      <p class="message" id="message">
+Citra sayangku yang paling bikin aku kangen tiap detik 😘
+
+Semoga kamu makin cantik, makin manis, dan makin sayang sama aku (kalo bisa sih jangan galak-galak 🤭). Umur nambah itu bukan makin tua, tapi makin spesial buat jagain aku terus 🤪❤️
+
+Pokoknya doa terbaik buatmu—semoga harimu super bahagia dan kita makin kuat bareng-bareng. Love youuu! 💕✨
+      </p>
+      <div class="sig">— dari Tio</div>
+      <div class="date" id="date"></div>
+
+      <div class="actions">
+        <button class="btn" id="btn-confetti">🎉 Rayakan</button>
+        <button class="btn secondary" onclick="window.print()">🖨️ Cetak</button>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="confettiCanvas" class="confetti"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
